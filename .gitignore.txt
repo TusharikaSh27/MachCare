@@ -1,0 +1,19 @@
+# Angular
+Angular/node_modules/
+Angular/dist/
+Angular/.angular/
+
+# Spring Boot
+machcare_backend/target/
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# Logs
+*.log
+
+# Operating System
+.DS_Store
+Thumbs.db

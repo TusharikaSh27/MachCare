@@ -1,0 +1,86 @@
+<div class="enterprise-shell" [class.sidebar-collapsed]="isSidebarCollapsed">
+  <button
+    type="button"
+    class="sidebar-mobile-toggle"
+    (click)="toggleSidebar()"
+    aria-label="Open sidebar menu"
+  >
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+
+  <aside class="enterprise-sidebar">
+    <button
+      type="button"
+      class="sidebar-collapse-btn"
+      (click)="toggleSidebar()"
+      aria-label="Toggle sidebar"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <a
+      routerLink="/engineer/dashboard"
+      class="enterprise-brand"
+      aria-label="MachCare dashboard"
+      (click)="closeSidebarOnMobile()"
+    >
+      <span class="enterprise-brand-mark">MC</span>
+      <span class="enterprise-brand-text">
+        <span class="enterprise-brand-title gradient-text">MachCare</span>
+        <span class="enterprise-brand-subtitle">Maintenance workspace</span>
+      </span>
+    </a>
+
+    <nav class="enterprise-nav" aria-label="Engineer navigation">
+      <a
+        routerLink="/engineer/dashboard"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }"
+        class="enterprise-nav-link"
+        title="Dashboard"
+        (click)="closeSidebarOnMobile()"
+      >
+        <span class="enterprise-nav-icon">DB</span>
+        <span class="enterprise-nav-label">Dashboard</span>
+      </a>
+
+      <a
+        *ngFor="let item of navItems"
+        [routerLink]="item.path"
+        routerLinkActive="active"
+        class="enterprise-nav-link"
+        [title]="item.name"
+        (click)="closeSidebarOnMobile()"
+      >
+        <span class="enterprise-nav-icon">{{ item.icon }}</span>
+        <span class="enterprise-nav-label">{{ item.name }}</span>
+      </a>
+    </nav>
+
+    <div class="mt-auto rounded-2xl border border-th-border bg-th-bg3/70 p-4">
+      <p class="enterprise-card-label">Signed in as</p>
+      <p class="mt-1 truncate text-sm font-black text-th-text">{{ engineerName }}</p>
+    </div>
+  </aside>
+
+  <main class="enterprise-main">
+    <app-navbar
+      [showMenuToggle]="true"
+      portalTitle="Maintenance Portal"
+      [navLinks]="topNavLinks"
+      (menuToggle)="toggleSidebar()"
+    ></app-navbar>
+
+    <div class="enterprise-content">
+      <router-outlet></router-outlet>
+    </div>
+  </main>
+</div>
+
+<div class="enterprise-layout-footer">
+  <app-footer></app-footer>
+</div>
